@@ -1,20 +1,30 @@
-onst express = require(`express`);
+const express = require(`express`);
 const app = express();
 const PORT = 8081;
 const  fs = require("fs");
 
-app.get("/eventos", (req,res)=>{
+app.get("/livros", (req,res)=>{
     try {
-        const {dataEvento} = req.query;
+        const {titulo, autor} = req.query;
+        const {ano} = req.query;
         //Ler o arquivo JSON
-        const data = fs.readFileSync('./festas.json', 'utf-8');
+        const data = fs.readFileSync('./livros.json', 'utf-8');
         //Conversão do JSON em Objeto JS
-        let festa = JSON.parse(data);
+        let livros = JSON.parse(data);
 
-        if(dataEvento){
-            festa = festa.filter(festa => festa.data.toLowerCase().includes(dataEvento.toLowerCase()));
+        if(titulo){
+            livros = livros.filter(livro => livro.titulo.toLowerCase().includes(titulo.toLowerCase()));
         }
-        res.status(200).json(festa);
+
+        if(autor){
+            livros = livros.filter(livro => livro.autor.toLowerCase().includes(autor.toLowerCase()));
+        }
+
+        if(ano){
+            livros = livros.filter(livro => livro.ano <= ano);
+        }
+
+        res.status(200).json(livros);
 
     } catch (error) {
         console.error("Erro ao ler o arquivo JSON",error);
@@ -25,4 +35,3 @@ app.get("/eventos", (req,res)=>{
 app.listen(PORT, ()=>{
     console.log(`O servidor está rodando na porta HTTP://localhost${PORT}`);
 });
-
