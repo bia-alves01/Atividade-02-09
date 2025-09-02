@@ -1,31 +1,28 @@
-const express = require(`express`);
+onst express = require(`express`);
 const app = express();
 const PORT = 8081;
-const fs = require("fs");
+const  fs = require("fs");
 
-app.get("/usuarios", (req, res)=>{
-
+app.get("/eventos", (req,res)=>{
     try {
-        const {nome} = req.query;
+        const {dataEvento} = req.query;
         //Ler o arquivo JSON
-        const data = fs.readFileSync('./usuarios.json', 'utf-8');
-        //Conversão de JSON em Objeto JS
-        let usuario = JSON.parse(data);
-        //Veríficar se as condições que o usuário coloca é verdadeiro 
-        if(nome){
+        const data = fs.readFileSync('./festas.json', 'utf-8');
+        //Conversão do JSON em Objeto JS
+        let festa = JSON.parse(data);
 
-            usuario = usuario.filter(usuario => usuario.nome.toLowerCase().includes(nome.toLowerCase()));
+        if(dataEvento){
+            festa = festa.filter(festa => festa.data.toLowerCase().includes(dataEvento.toLowerCase()));
         }
-        //Se for verdadeiro voltará a resposta que o usúario pede 
-        res.status(200).json(usuario);
+        res.status(200).json(festa);
 
     } catch (error) {
-        console.error(`Erro ao ler o arquivo JSON`);
+        console.error("Erro ao ler o arquivo JSON",error);
         res.status(500).send(`Erro interno no servidor!`);
     }
 });
 
 app.listen(PORT, ()=>{
-    console.log(`Servidor está rodando em HTTP://localhost:${PORT}`);
+    console.log(`O servidor está rodando na porta HTTP://localhost${PORT}`);
 });
 
