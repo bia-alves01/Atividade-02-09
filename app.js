@@ -1,30 +1,36 @@
-const express = require(`express`);
+const express = require("express");
 const app = express();
 const PORT = 8081;
 const  fs = require("fs");
 
-app.get("/livros", (req,res)=>{
+app.get("/produtos/:paginas", (req,res)=>{
     try {
-        const {titulo, autor} = req.query;
-        const {ano} = req.query;
+        const {paginas} = req.params;
         //Ler o arquivo JSON
-        const data = fs.readFileSync('./livros.json', 'utf-8');
+        const data = fs.readFileSync('./produtos.json', 'utf-8');
         //Conversão do JSON em Objeto JS
-        let livros = JSON.parse(data);
+        let pagina = JSON.parse(data);
 
-        if(titulo){
-            livros = livros.filter(livro => livro.titulo.toLowerCase().includes(titulo.toLowerCase()));
+        const pagina01 = pagina.slice(0, 10);
+        const pagina02 = pagina.slice(11, 20);
+        const pagina03 = pagina.slice(21, 30);
+
+        if(paginas){
+
+            pagina = pagina.filter(pagina => pagina.nomeProduto.toLowerCase().includes(paginas.toLowerCase()));
         }
 
-        if(autor){
-            livros = livros.filter(livro => livro.autor.toLowerCase().includes(autor.toLowerCase()));
+        if(paginas == 1){
+            return res.status(200).json(pagina01);
+        }
+        if(paginas == 2){
+            return res.status(200).json(pagina02);
+        }
+        if(paginas == 3){
+            return res.status(200).json(pagina03);
         }
 
-        if(ano){
-            livros = livros.filter(livro => livro.ano <= ano);
-        }
-
-        res.status(200).json(livros);
+        res.status(200).json(pagina);
 
     } catch (error) {
         console.error("Erro ao ler o arquivo JSON",error);
